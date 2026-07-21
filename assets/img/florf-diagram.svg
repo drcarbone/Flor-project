@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" role="img" aria-labelledby="t d">
+<title id="t">FLORF five actor model</title><desc id="d">Five actors leading from information need to low resolution data, prior knowledge, criterion, algorithm, and solution.</desc>
+<rect width="980" height="520" rx="28" fill="#f5f8fc"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+<rect x="55" y="185" width="160" height="90" rx="18" fill="#fff" stroke="#d8e2ef"/><text x="135" y="224" font-size="20" fill="#032b44">Information</text><text x="135" y="250" font-size="20" fill="#032b44">need</text>
+<rect x="255" y="185" width="160" height="90" rx="18" fill="#fff" stroke="#d8e2ef"/><text x="335" y="224" font-size="20" fill="#032b44">Available</text><text x="335" y="250" font-size="20" fill="#032b44">data</text>
+<rect x="455" y="185" width="160" height="90" rx="18" fill="#fff" stroke="#d8e2ef"/><text x="535" y="224" font-size="20" fill="#032b44">Prior</text><text x="535" y="250" font-size="20" fill="#032b44">knowledge</text>
+<rect x="655" y="185" width="120" height="90" rx="18" fill="#fff" stroke="#d8e2ef"/><text x="715" y="238" font-size="20" fill="#032b44">Criterion</text>
+<rect x="815" y="185" width="120" height="90" rx="18" fill="#fff" stroke="#d8e2ef"/><text x="875" y="238" font-size="20" fill="#032b44">Algorithm</text>
+</g>
+<g stroke="#4b80c9" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M218 230H250"/><path d="M418 230H450"/><path d="M618 230H650"/><path d="M778 230H810"/>
+</g>
+<g fill="#4b80c9"><path d="M250 230l-12-8v16z"/><path d="M450 230l-12-8v16z"/><path d="M650 230l-12-8v16z"/><path d="M810 230l-12-8v16z"/></g>
+<rect x="330" y="350" width="320" height="70" rx="18" fill="#4b80c9"/><text x="490" y="393" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Feasible measurement solution</text>
+<path d="M875 280v65c0 22-18 40-40 40H656" stroke="#4b80c9" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M656 385l14-9v18z" fill="#4b80c9"/>
+<text x="490" y="88" text-anchor="middle" fill="#245f9f" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800">FLORF: structured low-resolution estimation</text>
+</svg>
