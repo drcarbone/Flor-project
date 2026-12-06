@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{0B3A5B}
+\definecolor{rule}{HTML}{C4A35A}
+\definecolor{linkblue}{HTML}{0B5CAB}
+\usepackage[
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=linkblue,
+  filecolor=linkblue,
+  citecolor=navy
+]{hyperref}
+\newcommand{\openfile}[2]{\href{http://127.0.0.1:8765/#1}{#2}}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy} FLOR \textbar\ FIS-2024-06034}
+\fancyhead[R]{\small\color{navy} Activity report, 6 December 2026}
+\fancyfoot[L]{\small\color{navy} Universit\`a degli Studi di Perugia}
+\fancyfoot[R]{\small\color{navy} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.5em}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.2em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.3em,itemsep=0.2em,topsep=0.3em}
+
+\newcommand{\doctitle}[1]{{\color{navy}\LARGE\bfseries #1}}
+\newcommand{\docsub}[1]{{\large #1}}
+
+\begin{document}
+
+\begin{center}
+{\color{rule}\rule{0.92\textwidth}{1.6pt}}\\[0.7em]
+\doctitle{Activity report, 6 December 2026}\\[0.25em]
+\docsub{Preparatory work before 15 September 2026\\and project work through 6 December 2026}\\[0.45em]
+{\color{rule}\rule{0.92\textwidth}{0.6pt}}\\[0.8em]
+\end{center}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+Project & A framework for low resolution data acquisition (FLOR)\\
+Grant & FIS~3 Advanced Grant, project FIS-2024-06034\\
+Principal investigator & Paolo Carbone\\
+Host institution & Universit\`a degli Studi di Perugia, Dipartimento di Ingegneria\\
+Duration & 60 months\\
+Official start & 15 September 2026\\
+Report date & 6 December 2026\\
+Report window & Scientific record up to the start date, then 15~September 2026--\mbox{6~December 2026}\\
+Supersedes & Activity report of 15 October 2026\\
+Public page & \url{https://drcarbone.github.io/Flor-project/}\\
+Related deliverable & First project report under WP4 / D4.1, limited to documented scientific activities\\
+\end{tabularx}
+
+\vspace{0.8em}
+\noindent{\color{rule}\rule{\textwidth}{0.4pt}}
+
+\section{Purpose and boundary}
+
+This report records the scientific activities that prepared FLOR and the activities carried out from the official start through 6~December 2026. It supersedes the issue of 15~October 2026. The source of the record is the project archive, principally \texttt{ESECUZIONE/PAPERS} and \texttt{TESI}, read against the submitted proposal (\texttt{submitted/Document.pdf}, 17 March 2025) and the project website. The Cartagena keynote, delivered after that issue, is taken from the IEEE SYSCON LATAM 2026 program and from the slides already in the archive on 7~October 2026.
+
+The official start is fixed by the signed declaration of project start: activities begin on 15~September 2026. The same declaration states that the project duration is unchanged and that costs are admissible only from that date. Work listed in Section~\ref{sec:before} is therefore the scientific baseline available on the first day. It is not presented here as expenditure charged to FIS~3. Work listed in Section~\ref{sec:after} falls inside the funded period.
+
+FLOR builds a user-oriented framework, FLORF, for low-resolution data acquisition (LRDA) and single-bit data acquisition (SBDA). Each problem is organised by five actors: the information need, the quantized data, the prior knowledge, the estimation criterion, and the algorithm. Five work packages carry the plan.
+
+\begin{itemize}
+\item WP1, Theoretical foundations: libraries of known estimators, missing cases, new estimators, and test cases (D1.1--D1.4).
+\item WP2, Procedures, tools and libraries: high-level code, embedded code, and the user-centred framework (D2.1--D2.3).
+\item WP3, Applications and experiments: cross-domain applications and laboratory prototypes (D3.1, D3.2).
+\item WP4, Project and risk management: progress, resources, risks, and project reports (D4.1).
+\item WP5, Dissemination and exploitation: reports and material for academic and engineering audiences (D5.1).
+\end{itemize}
+
+The first scientific milestone is at month~18 and asks for preliminary results across the work packages, with D1.1, D1.2 and D1.4 available, together with a first edition of project reports and dissemination material. This document is an early D4.1 report. It does not claim that those milestone deliverables are closed.
+
+The companion document, dated 9~October 2026, is the \openfile{FLOR_Risk_Analysis_D4.1_2026-10-09.pdf}{D4.1 risk analysis}. It scores ten risks named in the proposal against the record collected here. The highest score is the hardware risk: a method proved on ideal binary data can fail once comparator offset, hysteresis, drift and sampling jitter are present. No score in that issue is low, because the project is in its first month and the treatments have not yet been exercised. This activity report is the evidence base for those scores.
+
+File dates below are archive timestamps. Where a conference date is known, that date is stated separately, because a manuscript can be archived before or after the meeting at which it was presented.
+
+\section{Activities before 15 September 2026}
+\label{sec:before}
+
+\subsection{Published and presented papers}
+
+The papers below are the journal article and the conference papers in the 2026 papers archive. They cover the application settings named in the proposal: battery impedance, identification of dynamical systems, and recovery of periodic signals from binary data. Web links go to the public pages. The journal article, the IMSA slides, the Prague paper and keynote, the theses, and the state-of-the-art chapter open in the same way, from this computer at \texttt{127.0.0.1}. The bar on the first page of each of those files, \emph{Back to the FLOR activity report}, returns to this document.
+
+\begin{enumerate}
+\item \textbf{\openfile{attachments/link-tie-paper.pdf}{A Minimal Hardware System for Impedance Measurement.}}\\
+Paolo Carbone and Alessio De Angelis, \emph{IEEE Transactions on Industrial Electronics}, 2026, DOI \href{https://doi.org/10.1109/TIE.2026.3677628}{10.1109/TIE.2026.3677628}, \href{https://ieeexplore.ieee.org/document/11489124}{IEEE Xplore}. The camera-ready source, in the 2026 papers archive under \texttt{TIE\_CAMERA\_READY}, is dated 14~March 2026. The instrument uses a voltage-controlled current source and one-bit acquisition. It extends sine-wave estimation from binary data by using prior information on the dither, and it compares the one-bit chain with a full-resolution quantizer and an LCR meter on a reference impedance and on a 18650 cell. This is the first complete hardware demonstration, in this archive, of an SBDA measurement chain. It supports WP3 (D3.2) and the battery example used throughout the proposal.
+
+\item \textbf{\href{https://drcarbone.github.io/Flor-project/assets/papers/identification-iir-filter-one-bit-measurements.pdf}{Identification of an IIR Filter Based on One-Bit Measurements.}}\\
+Alessio De Angelis, Mario Luca Fravolini, Francesco Ferrante, Francesco Santoni and Paolo Carbone, IEEE International Workshop on Metrology for Industry~4.0 and IoT, Rome, 10--12~June 2026 (\href{https://metroind40iot.org/}{conference website}). The accepted manuscript is archived as of 8~May 2026. The system is an ARX model. Parameters are estimated recursively by enforcing consistency between the measured bit and the bit predicted by the model. Simulations are complemented by a lithium-ion battery experiment. The paper is the main WP1 result on latent-output identification of systems with internal dynamics.\\
+Slides: \href{https://drcarbone.github.io/Flor-project/assets/slides/identification-iir-filter-one-bit-measurements-slides.pdf}{download}.
+
+\item \textbf{\href{https://drcarbone.github.io/Flor-project/assets/papers/battery-model-identification-binary-measurements.pdf}{Battery Model Identification Based on Binary Measurements.}}\\
+Alessio De Angelis, Mario Luca Fravolini and Paolo Carbone, IEEE International Workshop on Metrology for Automotive, Brescia, 17--19~June 2026 (\href{https://metroautomotive.org/}{conference website}). The paper proposes a low-complexity pseudoinverse method for an IIR battery model observed through a binary output, aimed at a battery digital twin, online monitoring and fault detection. Simulation and experimental battery data are both reported. The copy stored as the final PDF is dated 18~September 2026, so the archival step itself falls just after the start; the scientific meeting does not.\\
+Slides: \href{https://drcarbone.github.io/Flor-project/assets/slides/battery-model-identification-binary-measurements-slides.pptx}{download}.
+
+\item \textbf{\href{https://drcarbone.github.io/Flor-project/assets/papers/trigonometric-polynomials-one-bit-irrational-sampling.pdf}{Identification of Trigonometric Polynomials from One-Bit Irrational Sampling.}}\\
+Alessio De Angelis, Mario Luca Fravolini and Paolo Carbone, IMSA~2026, Bangkok, 26--28~August 2026 (\href{https://imsa2026.nimt.or.th}{conference website}), invited contribution. The camera-ready extended abstract is dated 26~June 2026 and the presentation file is dated 26~August 2026. Identifiability of a real trigonometric polynomial is analysed for one-bit samples taken at irrational phases, in the noiseless case, with unknown noise, and with a known noise distribution. A practical estimator is given for the unknown-distribution case. A companion note, \emph{Future Activities for Expanding the Paper} (17~June 2026), separates identifiability, constructive recovery and finite-sample estimation, and lists the proofs still required for the noisy cases. That note is the clearest pre-start statement of an open WP1 task. The project website hosts the abstract and does not yet host the slides.\\
+Slides: \openfile{attachments/link-imsa-slides.pdf}{open the presentation}.
+
+\item \textbf{\openfile{attachments/link-tc4-paper.pdf}{Benchmarks for IIR Model Identification Based on Binary Measurements.}}\\
+Mario Luca Fravolini, Alessio De Angelis and Paolo Carbone, 27th IMEKO TC4 Conference, Prague, 16--18~September 2026 (\href{https://imeko2026.fel.cvut.cz/}{conference website}). The manuscript is dated 11~September 2026. An incremental ARX estimator is run on six benchmark IIR systems under three threshold policies: fixed, continuous, and quantized. A 3-bit quantized threshold gives reconstruction errors of about one percent and parameter convergence close to the true values, and it outperforms a published reference method. The threshold policy is thereby part of the prior-knowledge actor in FLORF, not a detail fixed once for every experiment. Slides for the paper, distinct from the keynote, are \openfile{attachments/link-tc4-slides.pdf}{IMEKOTC42026.pdf}. At the same conference the principal investigator delivered the keynote \emph{\openfile{attachments/link-tc4-keynote.pdf}{One Bit to Useful Knowledge: Rethinking Data Acquisition for Low-Power and High-Speed Measurement Systems}} (compiled 16~September 2026). The keynote states the project argument for a general audience: one-bit acquisition as a design choice when power or speed, rather than nominal resolution, is the constraint.
+\end{enumerate}
+
+The project website currently lists the journal paper, the MetroInd paper, the IMSA abstract and the MetroAutomotive paper. It does not yet list the Prague benchmark paper or the TC4 keynote. The Prague presentation itself falls in the first project days and is also recorded in Section~\ref{sec:after}.
+
+\subsection{Internal technical drafts}
+
+Two drafts in the papers archive did not become standalone publications before the start, and they should stay internal until they do.
+
+\begin{itemize}
+\item \texttt{METROIND2026/ident.tex} and the later \texttt{ident2.tex}--\texttt{ident6.tex} develop a Fisher-information analysis of one-bit identification for IIR and ARMA models with a known dither, additive measurement noise, and, in one version, unknown initial conditions. The author field is still a placeholder.
+\item \texttt{METROAUTOMOTIVE2026/covariancematrix/Combination.tex} (28~March 2026) derives a sandwich covariance for a smooth surrogate of a threshold-based recursive estimator. The author field is a placeholder. The calculation is the natural uncertainty companion of the IIR identification papers.
+\item The framework note of 18~April 2026, \openfile{attachments/link-framework.pdf}{\emph{FLOR -- Framework}} (\openfile{attachments/link-framework.tex}{source}), expands the five actors into the factors a selection procedure would have to set: the problem, the signal model, the inference context, batch or online mode, the sampling strategy, the measurement operator, the quantizer, the disturbance, what is known about the dither, the performance objective, the scaling regime, and the solver. A diagram joins neighbouring factors, from DC, multi-sine, periodic, IIR and FIR problems through to least squares or maximum likelihood, greedy one-bit recovery, convex programmes, message passing, Bayesian inference and deep unrolling. Each box is given a one-sentence definition and a low-bit reference. This is a design sketch for D2.3 and a candidate column set for D1.1 and D1.2. It is not yet a tool that selects a chain.
+\end{itemize}
+
+\subsection{Master theses}
+
+The thesis board for FLOR, \texttt{TESI/Bacheca Tesi FLOR copy.docx}, version~1.0 of 22~December 2025, advertises topics that match the proposal: amplitude, frequency and phase from one-bit data; comparator chains and their offsets, noise and jitter; non-Gaussian robustness; dither; libraries in Python, MATLAB, R and C/C++; sensor networks; one-bit electrochemical impedance spectroscopy; radio-frequency sensing; and FPGA acquisition. A second call, \texttt{TESI/FLOR\_DTC.docx} (25~May 2026), proposes a digital-to-time converter, built from commercial devices, with a target accuracy of about 0.1~ns for nonuniform sampling.
+
+Six student records are in \texttt{TESI}. Four of them pre-date the start. All four are tesi di laurea of the academic year 2025/2026, supervised by Paolo Carbone unless noted.
+
+\begin{enumerate}
+\item \textbf{Stefano Cerone}, manuscript dated 17~July 2026
+(\openfile{attachments/link-cerone-thesis.pdf}{thesis},
+\openfile{attachments/link-cerone-slides.pdf}{slides}).\\
+\emph{Identificazione di sistemi lineari da misure binarie: analisi, implementazione multilinguaggio e validazione sperimentale.} The thesis maps an experimental setup onto the FLOR five-actor scheme, estimates frequency-response magnitude from binary input and output data, and studies sample size, threshold, noise, multisine excitation, uncertainty bands and a linear time-varying case. Execution times are compared across implementations. This is direct material for D1.4 and D2.1.
+
+\item \textbf{Virginia Massini}, thesis PDF dated 18~June 2026, presentation dated 9~July 2026
+(\openfile{attachments/link-massini-thesis.pdf}{thesis},
+\openfile{attachments/link-massini-slides.pdf}{slides}).\\
+\emph{Misurare un sistema con osservazioni binarie: le prestazioni teoriche e sperimentali dell'algoritmo LIMBO.} The introduction contains an explicit section on FLOR. LIMBO is derived, checked against published binary-identification results, and implemented in MATLAB, Python and Julia. Robustness to additive Gaussian noise and computational cost are reported, followed by a hardware validation on sine, square and ramp records. The three-language implementation is the strongest pre-start contribution to WP2.
+
+\item \textbf{Giordano Marini}, manuscript dated 12~July 2026
+(\openfile{attachments/link-marini-thesis.pdf}{thesis},
+\openfile{attachments/link-marini-slides.pdf}{slides}).\\
+\emph{Metodo della Discesa del Gradiente e Stima dell'Impedenza di Batterie tramite Segnali di Tipo Binario.} The thesis treats steepest descent, step size and convexity, and applies the method to battery-impedance estimation from binary signals. It connects the optimisation route foreseen in WP1 with the battery application in WP3.
+
+\item \textbf{Osvald Alikaj}, presentation dated 9~July 2026
+(\openfile{attachments/link-alikaj-thesis.pdf}{thesis},
+\openfile{attachments/link-alikaj-slides.pdf}{slides}).\\
+\emph{Ricostruzione di segnali da quantizzazione a 1-bit: implementazione multi-linguaggio e validazione sperimentale dell'algoritmo QBE.} Supervisor: Paolo Carbone. Co-supervisor: Federico Alimenti. The thesis implements a quantile-bin estimator for constant and sinusoidal signals, with one threshold and with several thresholds, in MATLAB, Python and Julia. It reports sweeps of signal-to-noise ratio, amplitude, record length and bit depth, and experimental sine-wave records. The estimator is the same family later implemented and validated by Othmane Tanta under the name BQBE.
+\end{enumerate}
+
+Two further folders are preparatory and should not be counted as completed theses.
+
+\begin{itemize}
+\item \texttt{TESI/Dreibine} (7~April 2026) contains MATLAB functions for Shapiro--Laguerre reconstruction of a continuous autocorrelation from Poisson random samples. There is no thesis manuscript in the folder. The code is relevant to the asynchronous and nonuniform sampling cases named in WP1.
+\item \texttt{TESI/JAN2026} collects published papers used as the reading set for the theses, including earlier Carbone work on quantized dynamic measurements and one-bit parametric signals. These files are references, not new FLOR outputs.
+\end{itemize}
+
+\subsection{Position at the start date}
+
+On 15~September 2026 the group already had a coherent baseline, even though the formal libraries D1.1--D1.4 and D2.1--D2.3 did not yet exist as project deliverables.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Proposal item} & \textbf{What was already in hand}\\
+\midrule
+Actor 1, information need & Sine parameters, IIR/ARX coefficients, battery impedance, trigonometric polynomials\\
+Actor 2, data & One-bit comparator streams; a few-bit threshold study prepared for Prague\\
+Actor 3, prior knowledge & Known dither, known or unknown noise distribution, irrational sampling phases, ARX structure\\
+Actor 4--5, criterion and algorithm & Recursive latent-output fit, pseudoinverse IIR fit, LIMBO, QBE/BQBE, gradient descent, Fisher-information drafts\\
+D1.3, new estimators & IIR one-bit identification, irrational-sampling identifiability, one-bit impedance estimation\\
+D1.4, test cases & Simulation suites and battery or circuit records inside the papers and the four theses\\
+D2.1, high-level code & MATLAB, Python and Julia for LIMBO and QBE, still inside student archives\\
+D3.2, prototypes & One-bit impedance meter (TIE) and the thesis benches\\
+D5.1, dissemination & TIE paper, MetroInd, MetroAutomotive, IMSA invited talk, Prague paper and keynote\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Recruitment of the postdoctoral staff planned in the proposal had also started before the opening date. Rectoral decrees opened selections for postdoctoral appointments on the project ``Metodi e procedure per l'acquisizione dati a bassa risoluzione'' (two positions, D.R.\ 746 of 8~April 2026; three positions, D.R.\ 2134 of 2026). This report does not describe candidates.
+
+\section{Activities from 15 September to 15 October 2026}
+\label{sec:after}
+
+\subsection{IMEKO TC4, Prague, 16--18 September 2026}
+
+The 27th IMEKO TC4 Conference opened the day after the project start. Both contributions are item~5 of the paper list above: the paper \emph{Benchmarks for IIR Model Identification Based on Binary Measurements} (Fravolini, De Angelis and Carbone), whose manuscript had been closed on 11~September, and the keynote \emph{One Bit to Useful Knowledge}, delivered by Paolo Carbone. The paper slides are \openfile{attachments/link-tc4-slides.pdf}{IMEKOTC42026.pdf}. The keynote slides are \openfile{attachments/link-tc4-keynote.pdf}{FinalKeynote.pdf}.
+
+\subsection{Theses completed after the start}
+
+\begin{enumerate}
+\item \textbf{Samuele Mencacci}, thesis file dated 26~September 2026, presentation dated 1~October 2026
+(\openfile{attachments/link-mencacci-thesis.pdf}{thesis},
+\openfile{attachments/link-mencacci-slides.pdf}{slides}).\\
+\emph{Identificazione di un filtro IIR da misure a un bit: implementazione e validazione numerica.} Supervisors: Alessio De Angelis and Paolo Carbone. The thesis reconstructs the latent output of an ARX model, builds the regression matrix from that reconstruction, and minimises a cost on the binary prediction error with a recursive update. It is the teaching counterpart of the MetroInd and Prague identification papers, and it adds a documented numerical validation.
+
+\item \textbf{Othmane Tanta}, thesis and slides dated 4~October 2026
+(\openfile{attachments/link-othmane-thesis.pdf}{thesis},
+\openfile{attachments/link-othmane-slides.pdf}{slides}).\\
+\emph{Stima dei parametri di segnali periodici mediante quantizzazione binaria: implementazione e validazione dell'algoritmo BQBE.} Supervisor: Paolo Carbone. The method covers the one-bit observation model, asynchronous sampling and fractional times, grouping, a quantile transform, and a weighted least-squares estimator, with a MATLAB implementation and experimental results. It consolidates the QBE line opened in the Alikaj thesis and addresses the asynchronous periodic-signal case described in WP1.
+\end{enumerate}
+
+\subsection{SYSCON LATAM keynote, prepared by 7 October 2026}
+
+By 7~October 2026 the archive contained the keynote \emph{Systems Engineering Through Measurement: From one-bit observations to system knowledge and defensible decisions}, for the IEEE Latin American Systems Conference (SYSCON LATAM), Cartagena, 3--4~December 2026. The slides are \openfile{attachments/link-latam-keynote.pdf}{One\_Bit\_to\_System\_Knowledge\_IEEE\_SE.pdf}. The conference page is \href{https://attend.ieee.org/syscon-latam-2026/}{SYSCON LATAM 2026}. The talk places one-bit acquisition inside a life-cycle measurement process: stakeholder need, requirement, measurement, architecture, inference, and decision risk. The battery-impedance chain is the worked example, and the uncertainty discussion is aligned with the GUM. Standards and guides collected in the same folder on 26~September 2026 (ISO/IEC/IEEE~15288:2023, ISO/IEC/IEEE~15939:2017, and the JCGM GUM series) are the background reading for that argument.
+
+On 7~October 2026 the IEEE Conference Publication Program request for SYSCON LATAM (conference record 70842) was approved. That approval is an IEEE Systems Council action recorded in the same folder; it is not a FLOR scientific output. The keynote had not yet been delivered on the date of the previous issue. Delivery is recorded in Section~\ref{sec:december}.
+
+\subsection{State-of-the-art chapter, 30 September 2026}
+
+On 30~September 2026 the archive received a review chapter, \openfile{attachments/link-sota-chapter.pdf}{\emph{Low-Resolution and One-Bit Data Acquisition: State of the Art and Research Agenda}} (Paolo Carbone). The editable source is \texttt{STATEOFART/OCT2026/florf\_state\_of\_the\_art\_source/florf\_state\_of\_the\_art.tex}, and the PDF was compiled the same day. It is an internal chapter, prepared from the FLOR proposal of 17~March 2025 and from literature checked against publisher or institutional records. It is an archive document, not a journal or conference paper.
+
+The chapter reviews low-resolution and one-bit acquisition across hard limiting, parameter estimation, quantized system identification, distributed estimation, one-bit compressed sensing, communications, radar, and instrumentation. It keeps the five-actor model and writes a sixth element beside it: the hardware and nonideality description, covering comparator offset and threshold drift, kickback, hysteresis, finite decision time, and sampling jitter. The conclusion it defends is that one-bit acquisition is a viable design point when the information need is narrower than full waveform recovery and when bandwidth, power, area, or channel count is the binding constraint.
+
+On system identification, the chapter treats consistency, root-$N$ accuracy, and quantized-data Cram\'er--Rao efficiency as established for several FIR estimators and for selected IIR and ARMA settings. It marks as still open a single result that would combine identifiability, global convergence, finite-sample guarantees, and efficiency for general IIR models with unknown order, colored or non-Gaussian noise, unknown thresholds, and hardware drift, and it names that result as a target for FLORF. The same gap is organisational. The literature is described as a catalogue of domain-specific estimators, while FLORF is positioned as a procedure that, before an estimator is run, decides whether the information need is identifiable and which acquisition chain should be selected. A finding that the need is not identifiable under the current setting is treated as a legitimate outcome.
+
+Demonstrations distinguished from analysis are binary-data parameter measurement, microwave-resonator characterization, battery-impedance excitation with a one-bit digital-to-analog converter, and one-bit correlation in radio astronomy. Massive MIMO, spectrum sensing, and much of the radar literature are described as analytical or simulation-based, with selected hardware proofs of concept. The chapter is the fullest statement in this archive of what D1.1 would catalogue and of which cases D1.2 should list. It does not close either deliverable.
+
+\subsection{Front-end design note, 7 October 2026}
+
+On 7~October 2026 the archive received \openfile{attachments/link-sinewave-note.pdf}{\emph{Minimum Sine-Wave Amplitude for Reliable Threshold Comparison}} (\openfile{attachments/link-sinewave-note.tex}{source}). The note asks how large a sine wave must be before a threshold comparison is reliable. A sufficient peak amplitude is the sum of the centering error, the input-referred offset and drift, half the hysteresis, and a chosen multiple of the decision noise. For a gain-20 ADA4528-1 followed by an LT1011A, the design values are about 100~\textmu V peak at room temperature and about 200~\textmu V peak from $-40$ to $125\,^{\circ}\mathrm{C}$, or about 50~\textmu V peak if the offset is brought within $\pm 5$~\textmu V. The comparator noise (100~\textmu V RMS) and hysteresis (20~\textmu V) used in that arithmetic are assumptions: the LT1011A data sheet does not guarantee them. The preferred off-the-shelf preamplifier is the ADA4528-1 with a ppm-class matched resistor network when DC accuracy dominates, and the AD8421 when settling near 100\,000 comparisons per second dominates. A custom CMOS comparator is described as the better choice only when volume, energy, area, kickback and speed justify moving offset and process corners out of a data sheet and into layout and calibration. The note asks for a measured check before the numbers are treated as limits: at least $10^{4}$ decisions at each DC level, a fit of the transition probability, separate rising and falling sweeps, and then a sine-wave test of missed crossings and timing jitter. It is a design calculation for the comparator chain in WP3, not a measured prototype.
+
+\subsection{What changed in the first thirty-one days}
+
+The funded period so far has been used to present work that was already mature and to close two further theses, Mencacci on recursive one-bit IIR identification and Othmane Tanta on BQBE. Four theses had already been presented before 15~September: Cerone on binary linear systems, Massini on LIMBO, Marini on battery impedance from binary signals, and Alikaj on QBE. The same weeks were used to draft the December keynote that connects one-bit results to decision risk, to file the state-of-the-art chapter that separates established estimator guarantees from the cases still open, and to put a numerical bound on the smallest sine wave a practical comparator chain can be asked to see. No new laboratory prototype beyond the TIE instrument and the thesis benches is documented in \texttt{PAPERS} or \texttt{TESI} in this window. The public software library announced on the project website remains forthcoming.
+
+\section{Activities from 15 October to 6 December 2026}
+\label{sec:december}
+
+\subsection{SYSCON LATAM keynote, Cartagena, 4 December 2026}
+
+Paolo Carbone delivered the keynote in Cartagena at the 1st IEEE Latin American Systems Conference (IEEE SYSCON LATAM 2026), held at the Universidad Tecnol\'ogica de Bol\'ivar on 3--4~December 2026. The published program lists the plenary as \emph{Systems Engineering Through Measurement}, Friday 4~December 2026, 09:00--10:00 (UTC$-5$), in the Auditorium (\href{https://attend.ieee.org/syscon-latam-2026/program/}{program}). The slides in the archive carry the fuller title \emph{Systems Engineering Through Measurement: From one-bit observations to system knowledge and defensible decisions}, \openfile{attachments/link-latam-keynote.pdf}{One\_Bit\_to\_System\_Knowledge\_IEEE\_SE.pdf}. The argument is the one fixed in those slides by 7~October: one-bit acquisition inside a life-cycle measurement process, with the battery-impedance chain as the worked example and the uncertainty discussion aligned with the GUM. The organizing committee lists Paolo Carbone as Financial Co-chair (\href{https://attend.ieee.org/syscon-latam-2026/committee/}{committee}).
+
+No other scientific output dated after 15~October 2026 is added in this issue. The project website still does not list the Prague benchmark paper or the TC4 keynote.
+
+\section{Status against the work packages}
+\label{sec:status}
+
+The status below is a reading of the papers and theses on 15~October 2026, with the dissemination line brought forward to the keynote delivered on 4~December 2026. ``Baseline'' means a result that exists and can be reused. ``Open'' means the proposal deliverable is not yet assembled as a project product.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Item} & \textbf{Status} & \textbf{Evidence in this record}\\
+\midrule
+D1.1 Known estimators & Baseline, not yet a library & Reading set in \texttt{TESI/JAN2026}; citations in the papers; state-of-the-art chapter of 30~September 2026\\
+D1.2 Missing estimators & Open, partly listed & IMSA future-activities note; empty-prior and non-Gaussian cases in the proposal; state-of-the-art chapter (general IIR, unknown thresholds, hardware nonidealities)\\
+D1.3 New estimators & Baseline & IIR recursion, LIMBO, QBE/BQBE, one-bit impedance, irrational-phase identifiability\\
+D1.4 Test cases & Baseline, not yet curated & Thesis experiments, six IIR benchmarks, battery records\\
+D2.1 High-level code & Baseline, scattered & MATLAB, Python, Julia inside thesis archives\\
+D2.2 Embedded code & Open & Named in the thesis call; not present as a C/C++ library in these folders\\
+D2.3 FLORF tool & Open & Five-actor language used in the Cerone thesis and on the website; April~2026 framework diagram names the factors; no selection tool yet\\
+D3.1 Applications note & Baseline, narrative & Battery, industrial identification, automotive, harmonic analysis\\
+D3.2 Prototypes & Baseline & TIE one-bit impedance meter; thesis benches; 7~October sine-wave amplitude note is a design bound, not yet a measured front end\\
+D4.1 Reports and risks & This issue & This report and the \openfile{FLOR_Risk_Analysis_D4.1_2026-10-09.pdf}{companion risk analysis} of 9~October 2026\\
+D5.1 Dissemination & Ongoing & TIE paper; MetroInd, MetroAutomotive, IMSA; Prague benchmark paper and TC4 keynote; SYSCON LATAM keynote delivered in Cartagena on 4~December 2026\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Milestone~1, at month~18, remains the point at which D1.1, D1.2 and D1.4 are due as project deliverables. The material to write them is already extensive. The missing step is consolidation: one catalogue of estimators, one list of open cases, and one test-case library that is independent of individual thesis folders.
+
+\section{Recommended focus until the next review}
+
+The following actions follow directly from gaps visible in the archive. They are scientific housekeeping, not a change of plan.
+
+\begin{enumerate}
+\item Freeze a first internal edition of D1.1 and D1.2 from the papers, the thesis bibliographies, and the IMSA future-activities note. Mark each entry by signal class, sampling scheme, noise assumption and information need.
+\item Extract reference implementations of LIMBO, the recursive IIR estimator and BQBE from the student archives, with one regression test each, as the seed of D2.1. Leave virtual environments and raw experimental dumps out of that seed.
+\item Treat the Prague threshold study as a required test, not as a side result: every new IIR estimator should be run on the same six systems and the same three threshold policies.
+\item Keep the Fisher-information and sandwich-covariance drafts inside WP1 until the author list, the assumptions and the numerical checks are complete.
+\item The SYSCON LATAM keynote has been delivered. Turn its public statement of how one-bit uncertainty reaches a decision into a testable requirement for FLORF.
+\end{enumerate}
+
+\section{Sources}
+
+\begin{itemize}
+\item Submitted proposal, \texttt{submitted/Document.pdf}, FIS-2024-06034, 17~March 2025.
+\item Declaration of project start, signed 13~May 2026, official start 15~September 2026.
+\item Project website, \url{https://drcarbone.github.io/Flor-project/}, including the \href{https://drcarbone.github.io/Flor-project/outputs.html}{outputs page}.
+\item \texttt{ESECUZIONE/PAPERS/2026}, folders \texttt{TIE\_CAMERA\_READY}, \texttt{METROIND2026}, \texttt{METROAUTOMOTIVE2026}, \texttt{IMSA2026\_INVITED\_TALK}, \texttt{TC4\_PRAGA\_KEYNOTE+PAPER}, \texttt{LATAM}.
+\item State-of-the-art chapter, \texttt{STATEOFART/OCT2026/florf\_state\_of\_the\_art\_source}, source and PDF dated 30~September 2026.
+\item Framework note, \texttt{ESECUZIONE/FRAMEWORK}, source and PDF dated 18~April 2026.
+\item Comparator-chain note, \texttt{ESECUZIONE/PREAMP+COMP\_CHAIN}, source and PDF dated 7~October 2026.
+\item \texttt{TESI}, folders Mencacci, Cerone, Massini, Marini, Alikaj, Othmane, Dreibine, JAN2026, and the two thesis calls.
+\item IEEE SYSCON LATAM 2026 public pages, for the conference dates 3--4~December 2026 in Cartagena, the program of the keynote delivered on 4~December 2026, and the listing of Paolo Carbone as Financial Co-chair.
+\item Rectoral decrees D.R.\ 746 of 8~April 2026 and D.R.\ 2134 of 2026, for the existence of the postdoctoral selections. Candidate files were not used.
+\end{itemize}
+
+\vspace{1.2em}
+\noindent{\color{rule}\rule{\textwidth}{0.6pt}}\\[0.4em]
+{\small\color{navy} FLOR activity report, issue of 6~December 2026. Supersedes the issue of 15~October 2026. Companion document: \openfile{FLOR_Risk_Analysis_D4.1_2026-10-09.pdf}{D4.1 risk analysis}, 9~October 2026.}
+
+\end{document}
